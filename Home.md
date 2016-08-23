@@ -76,3 +76,16 @@ The second option is to enter the parameters directly in the line command interp
                          If True, the number is equal to the number of variables. Default = True.
     * Draw_graph : bool, to visualize the results as a directed graph with a Spring layout. Default = False. 
     * Nbr_iter : int, number of iterations for the Spring layout. Default = 30.
+
+### configuration.txt
+In order to make a new configuration in that file, the user should follow this example. 
+Default parameters are settled and only the parameters that need to be changed should be added. 
+Example : 
+
+[Name_of_the_configuration]  
+infile = myfile_containing_5_variables.csv  
+data_labels: var1,var2,var3,var4,var5  
+method : Test  
+Bs_file: myAdjacencyMatrix.csv  
+NbrLinks_default: 3  
+Draw_graph: True  
