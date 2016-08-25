@@ -10,7 +10,7 @@ Welcome to the Bayesian_Network wiki!
 
  ![Bayes theorem](http://mathurl.com/jx33fbo.png)
 
-Hence, we are interested in looking for the Bs that maximizes P(Bs,D). The details of the formula of that probability are explained on [Cooper's paper](http://link.springer.com/article/10.1007/BF00994110).    
+Hence, we are interested in looking for the Bs that maximizes P(Bs,D). The details of the formula of that probability are explained in [Cooper's paper](http://link.springer.com/article/10.1007/BF00994110).    
   
 
 The file _**Bayes_Find_Bs.py**_ generates networks according to the method chosen. The different methods possible are presented below. 
