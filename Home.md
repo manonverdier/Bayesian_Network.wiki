@@ -47,7 +47,7 @@ The dataset has to be in a **.csv** file containing a table where the **columns 
 **Two possibilities** are offered to the user who wants to run the algorithm on his dataset. 
 The first one, option 4, is to enter the parameters directly in the line command interpreter when the instructions ask it for. The user has the possibility to change the parameters he wants or keep the default ones.  
  
-The second one, option 5, which will allow him to repeat easily and quickly the process is to enter the parameters he wants in the _configuration.txt_ file. An explanation of how to write this file correctly is available a bit further.   
+The second one, option 5, which will allow him to repeat easily and quickly the process is to enter the parameters he wants in a new .txt configuration file. An explanation of how to write this file correctly is available a bit further.   
 
 Finally, the main file can be run with options (int from 1 to 5), which will skip the menu and run directly the menu's option corresponding. If option 5 is entered, the name of the configuration defined can be added directly. Refer to the explanations in the README.md for examples. 
 
@@ -85,10 +85,10 @@ Finally, the main file can be run with options (int from 1 to 5), which will ski
 
 ### configuration.txt
 In order to make a new configuration in that file, the user should follow this example. 
-Default parameters are settled and only the parameters that need to be changed should be added. 
+Default parameters are settled and only the parameters that need to be changed should be added. The name of the configuration [config] cannot be changed and has to be the same for every file.
 Example : 
 
-[Name_of_the_configuration]  
+[config]  
 infile = myfile_containing_5_variables.csv  
 data_labels: var1,var2,var3,var4,var5  
 method : Test  
