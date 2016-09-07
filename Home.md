@@ -25,6 +25,10 @@ The file _**Bayes_Find_Bs.py**_ generates networks according to the method chose
  Improvement of the above algorithm. Keeps the same principle, but adds a parent if it increases the total probability of the adjacency matrix. Results more precise but longer. Default mode.
 ### K2_add_to_matrix
  Same principle as the above one but build the adjacency matrix step by step and adds each parents instead of testing an (almost) empty matrix.  
+### Simulated_annealing
+Simulated annealing method where the temperature decreases such that at 10% of the iterations, the temperature is 0.1. 
+It can also use a pretreatment from Apriori algorithm, where it will have more probability to choose the variables that we know linked a priori than the others. The Apriori algorithm is taken from [this project](https://github.com/asaini/Apriori). 
+
 
 
 The file _**sampling.py**_ samples the data into a certain number of classes. There are two ways to sample the data : the one by default is to sample according to the rank of the data, and the second one is to sample it according the value of the data. 
