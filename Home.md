@@ -53,18 +53,22 @@ Finally, the main file can be run with options (int from 1 to 5), which will ski
 
 
 ### Parameters
-* Infile : .csv file containing the dataset. The columns contain the variables and the rows the cases. 
+    * Infile : csv file containing the dataset. Columns contain the variables 
+               and the rows the cases. 
     
-    **Optional**
-    * data_labels :  list of the variables in the right order. Only used if Draw_graph=True
-    * Nbr_max_parents : int, set the maximum number of parents for each variable. Default = 3
+    ***** Optional
+    * data_labels : list of the variables in the right order. Only used if Draw_graph=True
+    * Nbr_max_parents : int, maximum number of parents for each variable. Default = 3
     * Nbr_sampling : int, number of classes to sample the data. Default = 3
     * SamplingType : {'Rank','Value'} 
         Method to sample the data
          - Rank : Default, sorts the data for each variable and samples it in Nbr_Sampling classes of same size.
          - Value : samples the data of each variable regarding the values of the data. The sample section will be (max-min)/Nbr_Sampling
     * Weight_Sampling : bool, to sample with weight. Default = False
-    * method : {'Random', 'Best_Random', 'K2', 'K2_emptymatrix','Test'} 
+    * ListVarDiff : csv file containing list of int, id numbers of the variables that need a different sampling, already known in Vectors. Only usable if Weight_Sampling=False. Default=None
+    * Vectors : csv file containing list of vectors (of int), vectors contain the number of the group sampling of each case. The vectors oder has to respect the order of ListVarDiff.
+                The first group is 0 and the last one is Nbr_sampling-1. Default = None
+    * method : {'Random', 'Best_Random', 'K2', 'K2_emptymatrix','Test','Simulated_annealing'} 
         Method used to generate the network
          - Random : generates a random network.
          - Best_Random : keeps the best network out of NbrTests random networks.
@@ -74,14 +78,21 @@ Finally, the main file can be run with options (int from 1 to 5), which will ski
          - K2_add_to_matrix : greedy algorithm which constructs the network by adding the 
            most probable parents to the parents already set up. 
          - Test : Mode to test a network Bs_test given as argument.
-    * Bs_file : **.csv** file containing the adjacency matrix representing a network to test. Used only if the method='Test'.
+         - Simulated_annealing : simulated annealing algorithm that can be based on the results of Apriori algorithm if withApriori=True
+    * Bs_file : csv file containing the adjacency matrix representing a network to test. Used only if the method='Test'.
     * NbrTests : int, number of networks tested with the Best_Random method. default = 1000
     * NbrLinks_default : True or int. Number max of variables that will have parents with the Random and the Best_Random method.
                          If True, the number is equal to the number of variables. Default = True.
-    * Draw_graph : bool, to visualize the results as a directed graph with a Spring layout. Default = False. 
+    * Draw_graph : bool, to see the results as a directed graph with a Spring layout. Default = False. 
     * Nbr_iter : int, number of iterations for the Spring layout. Default = 30.
-    * SaveFig : bool, will save the figure of the graph if Draw_graph is True. Default = False.
-    * GeneratesFiles_toGraph : bool, generates files to import the results in another graph visualization software (e.g Cystoscape). Default=True.
+    * SaveFig : bool, will save the figure of the graph if Draw_graph is True. Default = False
+    * GeneratesFiles_toGraph : bool, generates csv files to import the results in another graph visualization software (e.g Cystoscape). Default=True
+    * Nbr_Simulations : int, number of iterations for the simulated annealing method. Default = 1000
+    * NbrTests_annealing : int, number of simulated annealing graphs tested. All the Bs are saved in a csv file.
+    * withApriori : bool, to use Apriori preteatment in the simulated annealing method. Default = False
+    * minSupport : float, min support for the Apriori algorithm. Default = 0.15
+    * minConfidence : float, min of confidance for the Apriori algorithm. Default = 0.9    
+    * Moy_RS : bool, will generate the Bs for the average of NbrTests_annealing simulated annealing graphs which average are >0.5
 
 ### configuration.txt
 In order to make a new configuration in that file, the user should follow this example. 
